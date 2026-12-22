@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
   staticPageGenerationTimeout: 120,
   experimental: {
     proxyClientMaxBodySize: '500mb',
+    // Turbopack's build cache can contain values flagged by Netlify's secrets scanner.
+    turbopackFileSystemCacheForBuild: process.env.NETLIFY !== 'true',
   },
   images: {
     remotePatterns: imageRemotePatterns,
